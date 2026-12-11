@@ -70,6 +70,10 @@ TOOLS = [
 ]
 
 
+# every mail tool reads or acts on the owner's own mail (ai-serve shows it under "Your data" and doesn't offer it to
+# agents through MCP unless the owner allows it -- docs/plugins.md of ai-serve, tools)
+TOOLS = [{**t, "personal": True, "reads": "your mail (folders, mails, drafts)"} for t in TOOLS]
+
 def _result(data: Any, is_error: bool = False) -> Dict[str, Any]:
     text = data if isinstance(data, str) else json.dumps(data, ensure_ascii=False)
     out: Dict[str, Any] = {"content": [{"type": "text", "text": text}], "isError": is_error}
