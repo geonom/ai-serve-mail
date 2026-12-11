@@ -1,0 +1,20 @@
+{
+  "id": "mail",
+  "name": "Mail",
+  "description": "Reading, sorting and writing mail as agent tools (IMAP/SMTP, one account). Sending always waits for your yes.",
+  "command": ["./run.sh"],
+  "env": {"PORT": "{port}"},
+  "port": 8101,
+  "bind": "127.0.0.1",
+  "match": ["mail_plugin.app"],
+  "health_path": "/health",
+  "status_path": "/plugin/status",
+  "category": "integrations",
+  "icon": "bubbles",
+  "identity": "none",
+  "maturity": "alpha",
+  "ui": false,
+  "provides": {
+    "tools": {"mcp": "/mcp", "status": "/plugin/status", "gpu": "none"}
+  }
+}
